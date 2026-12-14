@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Capabilities.V1.xml">
+        <edmx:Include Alias="Capabilities" Namespace="Org.OData.Capabilities.V1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+        <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+        <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema Namespace="TravelService" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+            <Annotation Term="Core.Links">
+                <Collection>
+                    <Record>
+                        <PropertyValue Property="rel" String="author"/>
+                        <PropertyValue Property="href" String="https://cap.cloud.sap"/>
+                    </Record>
+                </Collection>
+            </Annotation>
+            <EntityContainer Name="EntityContainer">
+                <EntitySet Name="Travels" EntityType="TravelService.Travels">
+                    <NavigationPropertyBinding Path="customer" Target="Customers"/>
+                    <NavigationPropertyBinding Path="agency" Target="Agencies"/>
+                    <NavigationPropertyBinding Path="bookings" Target="Bookings"/>
+                </EntitySet>
+                <EntitySet Name="Customers" EntityType="TravelService.Customers"/>
+                <EntitySet Name="Agencies" EntityType="TravelService.Agencies"/>
+                <EntitySet Name="Bookings" EntityType="TravelService.Bookings">
+                    <NavigationPropertyBinding Path="travel" Target="Travels"/>
+                </EntitySet>
+            </EntityContainer>
+            <EntityType Name="Travels">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="travelNumber" Type="Edm.String" MaxLength="15" Nullable="false"/>
+                <Property Name="description" Type="Edm.String" MaxLength="160" Nullable="false"/>
+                <Property Name="destination" Type="Edm.String" MaxLength="90" Nullable="false"/>
+                <Property Name="startDate" Type="Edm.Date" Nullable="false"/>
+                <Property Name="endDate" Type="Edm.Date" Nullable="false"/>
+                <Property Name="customer_ID" Type="Edm.Guid"/>
+                <NavigationProperty Name="customer" Type="TravelService.Customers">
+                    <ReferentialConstraint Property="customer_ID" ReferencedProperty="ID"/>
+                </NavigationProperty>
+                <Property Name="agency_ID" Type="Edm.Guid"/>
+                <NavigationProperty Name="agency" Type="TravelService.Agencies">
+                    <ReferentialConstraint Property="agency_ID" ReferencedProperty="ID"/>
+                </NavigationProperty>
+                <Property Name="totalPrice" Type="Edm.Decimal" Precision="13" Scale="2"/>
+                <Property Name="currency" Type="Edm.String" MaxLength="3" DefaultValue="EUR"/>
+                <Property Name="status" Type="Edm.String" MaxLength="20" DefaultValue="Open"/>
+                <NavigationProperty Name="bookings" Type="Collection(TravelService.Bookings)" Partner="travel"/>
+            </EntityType>
+            <EntityType Name="Customers">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="customerNo" Type="Edm.String" MaxLength="12"/>
+                <Property Name="name" Type="Edm.String" MaxLength="100"/>
+                <Property Name="email" Type="Edm.String" MaxLength="120"/>
+                <Property Name="country" Type="Edm.String" MaxLength="40"/>
+            </EntityType>
+            <EntityType Name="Agencies">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="agencyNo" Type="Edm.String" MaxLength="12"/>
+                <Property Name="name" Type="Edm.String" MaxLength="100"/>
+                <Property Name="city" Type="Edm.String" MaxLength="60"/>
+                <Property Name="phone" Type="Edm.String" MaxLength="30"/>
+            </EntityType>
+            <EntityType Name="Bookings">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="bookingNo" Type="Edm.String" MaxLength="15" Nullable="false"/>
+                <NavigationProperty Name="travel" Type="TravelService.Travels" Partner="bookings">
+                    <ReferentialConstraint Property="travel_ID" ReferencedProperty="ID"/>
+                </NavigationProperty>
+                <Property Name="travel_ID" Type="Edm.Guid"/>
+                <Property Name="passenger" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="serviceType" Type="Edm.String" MaxLength="24" Nullable="false"/>
+                <Property Name="provider" Type="Edm.String" MaxLength="100"/>
+                <Property Name="amount" Type="Edm.Decimal" Precision="13" Scale="2"/>
+                <Property Name="currency" Type="Edm.String" MaxLength="3" DefaultValue="EUR"/>
+                <Property Name="status" Type="Edm.String" MaxLength="20" DefaultValue="Reserved"/>
+            </EntityType>
+            <Annotations Target="TravelService.Travels/ID">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="TravelService.EntityContainer/Customers">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="TravelService.Customers/ID">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="TravelService.EntityContainer/Agencies">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="TravelService.Agencies/ID">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="TravelService.Bookings/ID">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

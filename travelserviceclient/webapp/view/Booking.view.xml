@@ -1,0 +1,16 @@
+<mvc:View controllerName="training.travelserviceclient.controller.Booking"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="pageBooking" title="{i18n>title}">
+        <Panel >
+        <Text  text="booking page" />
+        <!-- <Panel id="panelTravel" binding="{/visits/0}">
+            
+                <Text id="textId" text="{id}" />
+                <Text id="textCustomer" text="{customer}" />
+                <Text id="textSite" text="{site}" />
+            
+        </Panel> -->
+        </Panel>
+    </Page>
+</mvc:View>

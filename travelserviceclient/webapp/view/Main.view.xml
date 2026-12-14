@@ -1,0 +1,8 @@
+<mvc:View controllerName="training.travelserviceclient.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+        <Button id="mainTravelButton" text="See travels" press=".onMainTravel"/>
+        <Button id="mainBookingButton" text="See bookings" press=".onMainBooking"/>
+    </Page>
+</mvc:View>
