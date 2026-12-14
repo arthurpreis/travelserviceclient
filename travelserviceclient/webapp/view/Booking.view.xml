@@ -1,16 +1,106 @@
 <mvc:View controllerName="training.travelserviceclient.controller.Booking"
     xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
     xmlns="sap.m">
-    <Page id="pageBooking" title="{i18n>title}">
-        <Panel >
-        <Text  text="booking page" />
-        <!-- <Panel id="panelTravel" binding="{/visits/0}">
-            
-                <Text id="textId" text="{id}" />
-                <Text id="textCustomer" text="{customer}" />
-                <Text id="textSite" text="{site}" />
-            
-        </Panel> -->
-        </Panel>
+    <Page title="Bookings Monitor">
+        <content>
+            <VBox class="sapUiSmallMargin" width="auto">
+
+                <Title text="Booking search" level="H3" />
+
+                <Toolbar>
+                    <SearchField
+                        id="passengerSearch"
+                        width="16rem"
+                        placeholder="Passenger (press Enter)"
+                        search=".onQueryChange" />
+
+                    <Select id="serviceSelect" change=".onQueryChange">
+                        <core:Item key="All" text="All statuses" />
+                        <core:Item key="Flight" text="Flight" />
+                        <core:Item key="Hotel" text="Hotel" />
+                        <core:Item key="Rail" text="Rail" />
+                    </Select>
+
+                    <Select id="sortSelect" change=".onQueryChange">
+                        <core:Item key="bookingNo asc" text="Booking number" />
+                        <core:Item key="amount asc" text="Amount (lowest first)" />
+                        <core:Item key="amount desc" text="Amount (highest first)" />
+                    </Select>
+
+                    <Button text="Reset" press=".onReset" />
+                </Toolbar>
+
+                <Text text="{view>/loadedText}" class="sapUiTinyMarginTopBottom" />
+
+                <List
+                    id="bookingList"
+                    headerText="Bookings"
+                    noDataText="No matching bookings"
+                    growing="true"
+                    growingThreshold="6"
+                    updateFinished=".onListUpdateFinished"
+                    items="{
+                        path: '/Bookings', 
+                        parameters: {
+                            $orderby: 'bookingNo asc',
+                            $expand: 'travel'
+                        }
+                        }">
+
+                    <StandardListItem
+                        title="{bookingNo}"
+                        description="{passenger}, {serviceType}, {amount} {currency}"
+                        info="{status}"
+                        type="Active"
+                        press=".onBookingPress" />
+                </List>
+
+                <MessageStrip
+                    text="Choose a booking to see its details."
+                    type="Information"
+                    class="sapUiSmallMarginTop"
+                    visible="{view>/showHint}" />
+
+                <Panel
+                    id="detailPanel"
+                    headerText="Selected booking"
+                    class="sapUiSmallMarginTop"
+                    visible="{view>/hasSelection}">
+                    <content>
+                        <VBox class="sapUiSmallMargin">
+                            <ObjectIdentifier
+                                title="{bookingNo}"
+                                text="{}" />
+                            <HBox >
+                                <Label class="sapUiSmallMargin" text="Passenger:" />
+                                <Text class="sapUiSmallMargin" text="{passenger}" />
+                            </HBox>
+                            <HBox >
+                                <Label class="sapUiSmallMargin" text="Travel status:  " />
+                                <Text class="sapUiSmallMargin" text="{status}" />
+                            </HBox>
+                            <HBox >
+                                <Label class="sapUiSmallMargin" text="Total price:  " />
+                                <ObjectNumber class="sapUiSmallMargin" number="{amount}" unit="{currency}" />
+                            </HBox>
+                            <HBox >
+                                <Label class="sapUiSmallMargin" text="Travel Number:  " />
+                                <Text class="sapUiSmallMargin" text="{travel/travelNumber}" />
+                            </HBox>
+                            <HBox >    
+                                <Label class="sapUiSmallMargin" text="Travel Destination:  " />
+                                <Text class="sapUiSmallMargin" text="{travel/destination}" />
+                            </HBox>
+                            <HBox >
+                                <Label class="sapUiSmallMargin" text="Travel Status:  " />
+                                <Text class="sapUiSmallMargin" text="{travel/status}" />
+                            </HBox>
+                            
+                        </VBox>
+                    </content>
+                </Panel>
+            </VBox>
+        </content>
     </Page>
 </mvc:View>

@@ -13,6 +13,7 @@ sap.ui.define([
         },
 
         onMainBooking: function(){
+            console.log("main booking")
             Navigation._goToBooking(this)
         },
 
