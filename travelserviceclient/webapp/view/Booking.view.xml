@@ -2,7 +2,7 @@
     xmlns:mvc="sap.ui.core.mvc"
     xmlns:core="sap.ui.core"
     xmlns="sap.m">
-    <Page title="Bookings Monitor">
+    <Page title="{i18n>title}">
         <content>
             <VBox class="sapUiSmallMargin" width="auto">
 
@@ -15,7 +15,7 @@
                         placeholder="Passenger (press Enter)"
                         search=".onQueryChange" />
 
-                    <Select id="serviceSelect" change=".onQueryChange">
+                    <Select id="serviceTypeSelect" change=".onQueryChange">
                         <core:Item key="All" text="All statuses" />
                         <core:Item key="Flight" text="Flight" />
                         <core:Item key="Hotel" text="Hotel" />

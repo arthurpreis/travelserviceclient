@@ -1,34 +1,35 @@
 <mvc:View controllerName="training.travelserviceclient.controller.Travel"
     xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
     xmlns="sap.m">
-    <Page id="pageTravel" title="{i18n>title}">
+    <Page id="pageTravel" title="Travel Management">
         <content>
             <VBox class="sapUiSmallMargin" width="auto">
 
                 <Title text="Travel search" level="H3" />
 
-                <!-- <Toolbar>
+                <Toolbar>
                     <SearchField
-                        id="passengerSearch"
+                        id="destinationSearch"
                         width="16rem"
-                        placeholder="Passenger (press Enter)"
+                        placeholder="Destination (press Enter)"
                         search=".onQueryChange" />
 
-                    <Select id="serviceSelect" change=".onQueryChange">
+                    <Select id="statusSelect" change=".onQueryChange">
                         <core:Item key="All" text="All statuses" />
-                        <core:Item key="Flight" text="Flight" />
-                        <core:Item key="Hotel" text="Hotel" />
-                        <core:Item key="Rail" text="Rail" />
+                        <core:Item key="Open" text="Open" />
+                        <core:Item key="Cancelled" text="Cancelled" />
+                        <core:Item key="Confirmed" text="Confirmed" />
                     </Select>
 
                     <Select id="sortSelect" change=".onQueryChange">
-                        <core:Item key="bookingNo asc" text="Booking number" />
-                        <core:Item key="amount asc" text="Amount (lowest first)" />
-                        <core:Item key="amount desc" text="Amount (highest first)" />
+                        <core:Item key="travelNumber asc" text="Travel number" />
+                        <core:Item key="totalPrice asc" text="Amount (lowest first)" />
+                        <core:Item key="totalPrice desc" text="Amount (highest first)" />
                     </Select>
 
                     <Button text="Reset" press=".onReset" />
-                </Toolbar> -->
+                </Toolbar>
 
                 <Text text="{view>/loadedText}" class="sapUiTinyMarginTopBottom" />
 
@@ -49,7 +50,7 @@
 
                     <StandardListItem
                         title="{travelNumber} - {description}"
-                        description="{destination}, {startDate}-{endDate}"
+                        description="{destination}, {startDate}-{endDate}. {totalPrice} {currency}"
                         info="{status}"
                         type="Active"
                         press=".onTravelPress" />
