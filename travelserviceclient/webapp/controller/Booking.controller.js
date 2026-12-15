@@ -64,27 +64,27 @@ sap.ui.define([
             this._applyServerQuery();
         },
 
-        // onListUpdateFinished: function () {
-        //     // With growing enabled, this is the number CURRENTLY loaded,
-        //     // not necessarily the total number on the backend.
-        //     const iLoaded = this.byId("bookingList").getItems().length;
-        //     this.getView().getModel("view").setProperty(
-        //         "/loadedText",
-        //         "Currently displayed: " + iLoaded + " booking(s)"
-        //     );
-        // },
+        onListUpdateFinished: function () {
+            // With growing enabled, this is the number CURRENTLY loaded,
+            // not necessarily the total number on the backend.
+            const iLoaded = this.byId("bookingList").getItems().length;
+            this.getView().getModel("view").setProperty(
+                "/loadedText",
+                "Currently displayed: " + iLoaded + " booking(s)"
+            );
+        },
 
-        // onBookingPress: function (oEvent) {
-        //     const oBookingContext = oEvent.getSource().getBindingContext();
+        onBookingPress: function (oEvent) {
+            const oBookingContext = oEvent.getSource().getBindingContext();
 
-        //     // Give the detail Panel the SAME entity context as the row.
-        //     // Its relative bindings now resolve to this Booking.
-        //     this.byId("detailPanel").setBindingContext(oBookingContext);
+            // Give the detail Panel the SAME entity context as the row.
+            // Its relative bindings now resolve to this Booking.
+            this.byId("detailPanel").setBindingContext(oBookingContext);
 
-        //     const oViewModel = this.getView().getModel("view");
-        //     oViewModel.setProperty("/hasSelection", true);
-        //     oViewModel.setProperty("/showHint", false);
-        // },
+            const oViewModel = this.getView().getModel("view");
+            oViewModel.setProperty("/hasSelection", true);
+            oViewModel.setProperty("/showHint", false);
+        },
 
         
 

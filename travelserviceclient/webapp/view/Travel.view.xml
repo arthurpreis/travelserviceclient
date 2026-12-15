@@ -56,25 +56,37 @@
                         press=".onTravelPress" />
                 </List>
 
-                <!-- <MessageStrip
-                    text="Choose a booking to see its details."
+                <MessageStrip
+                    text="Choose a travel to see its details."
                     type="Information"
                     class="sapUiSmallMarginTop"
-                    visible="{view>/showHint}" /> -->
+                    visible="{view>/showHint}" />
 
-                <!-- <Panel
+                <Panel
                     id="detailPanel"
-                    headerText="Selected booking"
+                    headerText="Selected travel"
                     class="sapUiSmallMarginTop"
                     visible="{view>/hasSelection}">
                     <content>
                         <VBox class="sapUiSmallMargin">
                             <ObjectIdentifier
-                                title="{bookingNo}"
+                                title="{travelNumber}"
                                 text="{}" />
                             <HBox >
-                                <Label class="sapUiSmallMargin" text="Passenger:" />
-                                <Text class="sapUiSmallMargin" text="{passenger}" />
+                                <Label class="sapUiSmallMargin" text="Destination:" />
+                                <Text class="sapUiSmallMargin" text="{destination}" />
+                            </HBox>
+                            <HBox >
+                                <Label class="sapUiSmallMargin" text="Description:" />
+                                <Text class="sapUiSmallMargin" text="{description}" />
+                            </HBox>
+                            <HBox >
+                                <Label class="sapUiSmallMargin" text="Start date:" />
+                                <Text class="sapUiSmallMargin" text="{startDate}" />
+                            </HBox>
+                            <HBox >
+                                <Label class="sapUiSmallMargin" text="End date:" />
+                                <Text class="sapUiSmallMargin" text="{endDate}" />
                             </HBox>
                             <HBox >
                                 <Label class="sapUiSmallMargin" text="Travel status:  " />
@@ -82,24 +94,16 @@
                             </HBox>
                             <HBox >
                                 <Label class="sapUiSmallMargin" text="Total price:  " />
-                                <ObjectNumber class="sapUiSmallMargin" number="{amount}" unit="{currency}" />
+                                <ObjectNumber class="sapUiSmallMargin" number="{totalPrice}" unit="{currency}" />
                             </HBox>
                             <HBox >
-                                <Label class="sapUiSmallMargin" text="Travel Number:  " />
-                                <Text class="sapUiSmallMargin" text="{travel/travelNumber}" />
+                                <Label class="sapUiSmallMargin" text="Customer:  " />
+                                <Text class="sapUiSmallMargin" text="{customer/name}" />
                             </HBox>
-                            <HBox >    
-                                <Label class="sapUiSmallMargin" text="Travel Destination:  " />
-                                <Text class="sapUiSmallMargin" text="{travel/destination}" />
-                            </HBox>
-                            <HBox >
-                                <Label class="sapUiSmallMargin" text="Travel Status:  " />
-                                <Text class="sapUiSmallMargin" text="{travel/status}" />
-                            </HBox>
-                            
+                                                    
                         </VBox>
                     </content>
-                </Panel> -->
+                </Panel>
             </VBox>
         </content>
     </Page>

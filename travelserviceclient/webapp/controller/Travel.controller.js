@@ -65,5 +65,17 @@ sap.ui.define([
             this.byId("sortSelect").setSelectedKey("travelNumber asc");
             this._applyServerQuery();
         },
+
+        onTravelPress: function (oEvent) {
+            const oTravelContext = oEvent.getSource().getBindingContext();
+
+            // Give the detail Panel the SAME entity context as the row.
+            // Its relative bindings now resolve to this Booking.
+            this.byId("detailPanel").setBindingContext(oTravelContext);
+
+            const oViewModel = this.getView().getModel("view");
+            oViewModel.setProperty("/hasSelection", true);
+            oViewModel.setProperty("/showHint", false);
+        },
     });
 });
