@@ -86,11 +86,19 @@ sap.ui.define([
             oViewModel.setProperty("/showHint", false);
         },
 
-        
+        onEdit: function () {
+            this.byId("passengerInput").setProperty("editable", true);
+            this.byId("serviceTypeInput").setProperty("editable", true);
+            this.byId("statusInput").setProperty("editable", true);
+            this.byId("amountInput").setProperty("editable", true);
+            this.byId("travelNumberInput").setProperty("editable", true);
+            this.byId("travelDestinationInput").setProperty("editable", true);
+            this.byId("travelStatusInput").setProperty("editable", true);
+        },
 
-        
+        onDelete: function () {
+            // Delete functionality will be implemented later.
+        }
 
-        
-    
     });
 });

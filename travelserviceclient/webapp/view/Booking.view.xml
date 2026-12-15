@@ -1,8 +1,10 @@
 <mvc:View controllerName="training.travelserviceclient.controller.Booking"
     xmlns:mvc="sap.ui.core.mvc"
     xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:l="sap.ui.layout"
     xmlns="sap.m">
-    <Page title="{i18n>title}">
+    <Page title="{i18n>title}" enableScrolling="true">
         <content>
             <VBox class="sapUiSmallMargin" width="auto">
 
@@ -33,73 +35,89 @@
 
                 <Text text="{view>/loadedText}" class="sapUiTinyMarginTopBottom" />
 
-                <List
-                    id="bookingList"
-                    headerText="Bookings"
-                    noDataText="No matching bookings"
-                    growing="true"
-                    growingThreshold="6"
-                    updateFinished=".onListUpdateFinished"
-                    items="{
-                        path: '/Bookings', 
-                        parameters: {
-                            $orderby: 'bookingNo asc',
-                            $expand: 'travel'
-                        }
-                        }">
+                <l:Grid
+                    defaultSpan="XL6 L6 M12 S12"
+                    hSpacing="1"
+                    vSpacing="1"
+                    width="100%">
+                    <ScrollContainer
+                        id="bookingListContainer"
+                        height="20rem"
+                        vertical="true"
+                        horizontal="false">
+                        <List
+                            id="bookingList"
+                            headerText="Bookings"
+                            noDataText="No matching bookings"
+                            growing="true"
+                            growingThreshold="6"
+                            updateFinished=".onListUpdateFinished"
+                            items="{
+                                path: '/Bookings',
+                                parameters: {
+                                    $orderby: 'bookingNo asc',
+                                    $expand: 'travel'
+                                }
+                                }">
 
-                    <StandardListItem
-                        title="{bookingNo}"
-                        description="{passenger}, {serviceType}, {amount} {currency}"
-                        info="{status}"
-                        type="Active"
-                        press=".onBookingPress" />
-                </List>
-
-                <MessageStrip
-                    text="Choose a booking to see its details."
-                    type="Information"
-                    class="sapUiSmallMarginTop"
-                    visible="{view>/showHint}" />
-
-                <Panel
-                    id="detailPanel"
-                    headerText="Selected booking"
-                    class="sapUiSmallMarginTop"
-                    visible="{view>/hasSelection}">
-                    <content>
-                        <VBox class="sapUiSmallMargin">
-                            <ObjectIdentifier
+                            <StandardListItem
                                 title="{bookingNo}"
-                                text="{}" />
-                            <HBox >
-                                <Label class="sapUiSmallMargin" text="Passenger:" />
-                                <Text class="sapUiSmallMargin" text="{passenger}" />
-                            </HBox>
-                            <HBox >
-                                <Label class="sapUiSmallMargin" text="Travel status:  " />
-                                <Text class="sapUiSmallMargin" text="{status}" />
-                            </HBox>
-                            <HBox >
-                                <Label class="sapUiSmallMargin" text="Total price:  " />
-                                <ObjectNumber class="sapUiSmallMargin" number="{amount}" unit="{currency}" />
-                            </HBox>
-                            <HBox >
-                                <Label class="sapUiSmallMargin" text="Travel Number:  " />
-                                <Text class="sapUiSmallMargin" text="{travel/travelNumber}" />
-                            </HBox>
-                            <HBox >    
-                                <Label class="sapUiSmallMargin" text="Travel Destination:  " />
-                                <Text class="sapUiSmallMargin" text="{travel/destination}" />
-                            </HBox>
-                            <HBox >
-                                <Label class="sapUiSmallMargin" text="Travel Status:  " />
-                                <Text class="sapUiSmallMargin" text="{travel/status}" />
-                            </HBox>
-                            
-                        </VBox>
-                    </content>
-                </Panel>
+                                description="{passenger}, {serviceType}, {amount} {currency}"
+                                info="{status}"
+                                type="Active"
+                                press=".onBookingPress" />
+                        </List>
+                    </ScrollContainer>
+
+                    <ScrollContainer
+                        id="bookingDetailsContainer"
+                        height="20rem"
+                        vertical="true"
+                        horizontal="false">
+                        <MessageStrip
+                            text="Choose a booking to see its details."
+                            type="Information"
+                            class="sapUiSmallMarginTop"
+                            visible="{view>/showHint}" />
+
+                        <Panel
+                            id="detailPanel"
+                            headerText="Selected booking"
+                            class="sapUiSmallMarginTop"
+                            visible="{view>/hasSelection}">
+                            <content>
+                                <f:SimpleForm id="bookingForm" editable="false" layout="ResponsiveGridLayout" class="sapUiSmallMargin">
+                                    <ObjectIdentifier
+                                        title="{bookingNo}"
+                                        text="{}" />
+
+                                    <Label id="passengerLabel" labelFor="passengerInput" text="Passenger:" />
+                                    <Input id="passengerInput" editable="false" value="{passenger}" />
+
+                                    <Label id="serviceTypeLabel" labelFor="serviceTypeInput" text="Service type:" />
+                                    <Input id="serviceTypeInput" editable="false" value="{serviceType}" />
+
+                                    <Label id="statusLabel" labelFor="statusInput" text="Booking status:" />
+                                    <Input id="statusInput" editable="false" value="{status}" />
+
+                                    <Label id="amountLabel" labelFor="amountInput" text="Total price:" />
+                                    <NumericInput id="amountInput" width="40%" editable="false" value="{amount}" description="{currency}" />
+
+                                    <Label id="travelNumberLabel" labelFor="travelNumberInput" text="Travel number:" />
+                                    <Input id="travelNumberInput" editable="false" value="{travel/travelNumber}" />
+
+                                    <Label id="travelDestinationLabel" labelFor="travelDestinationInput" text="Travel destination:" />
+                                    <Input id="travelDestinationInput" editable="false" value="{travel/destination}" />
+
+                                    <Label id="travelStatusLabel" labelFor="travelStatusInput" text="Travel status:" />
+                                    <Input id="travelStatusInput" editable="false" value="{travel/status}" />
+                                </f:SimpleForm>
+                            </content>
+                            <Button id="editButton" press=".onEdit" text="Edit" />
+                            <Button id="deleteButton" press=".onDelete" text="Delete" />
+                        </Panel>
+                    </ScrollContainer>
+                </l:Grid>
             </VBox>
         </content>
     </Page>

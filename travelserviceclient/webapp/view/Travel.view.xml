@@ -2,8 +2,9 @@
     xmlns:mvc="sap.ui.core.mvc"
     xmlns:core="sap.ui.core"
     xmlns:f="sap.ui.layout.form"
+    xmlns:l="sap.ui.layout"
     xmlns="sap.m">
-    <Page id="pageTravel" title="Travel Management">
+    <Page id="pageTravel" title="Travel Management" enableScrolling="true">
         <content>
             <VBox class="sapUiSmallMargin" width="auto">
 
@@ -34,81 +35,94 @@
 
                 <Text text="{view>/loadedText}" class="sapUiTinyMarginTopBottom" />
 
-                <List
-                    id="travelList"
-                    headerText="Travels"
-                    noDataText="No matching travels"
-                    growing="true"
-                    growingThreshold="6"
-                    updateFinished=".onListUpdateFinished"
-                    items="{
-                        path: '/Travels', 
-                        parameters: {
-                            $orderby: 'travelNumber asc',
-                            $expand: 'customer',
-                            $select: 'ID,travelNumber,description,destination,startDate,endDate,totalPrice,currency,status'
-                        }
-                        }">
+                <l:Grid
+                    defaultSpan="XL6 L6 M12 S12"
+                    hSpacing="1"
+                    vSpacing="1"
+                    width="100%">
+                    <ScrollContainer
+                        id="travelListContainer"
+                        height="20rem"
+                        vertical="true"
+                        horizontal="false">
+                        <List
+                            id="travelList"
+                            headerText="Travels"
+                            noDataText="No matching travels"
+                            growing="true"
+                            growingThreshold="6"
+                            updateFinished=".onListUpdateFinished"
+                            items="{
+                                path: '/Travels',
+                                parameters: {
+                                    $orderby: 'travelNumber asc',
+                                    $expand: 'customer',
+                                    $select: 'ID,travelNumber,description,destination,startDate,endDate,totalPrice,currency,status'
+                                }
+                                }">
 
-                    <StandardListItem
-                        title="{travelNumber}"
-                        description="{destination}, {startDate}"
-                        info="{status}"
-                        type="Active"
-                        press=".onTravelPress" />
-                </List>
+                            <StandardListItem
+                                title="{travelNumber}"
+                                description="{destination}, {startDate}"
+                                info="{status}"
+                                type="Active"
+                                press=".onTravelPress" />
+                        </List>
+                    </ScrollContainer>
 
-                <MessageStrip
-                    text="Choose a travel to see its details."
-                    type="Information"
-                    class="sapUiSmallMarginTop"
-                    visible="{view>/showHint}" />
+                    <ScrollContainer
+                        id="travelDetailsContainer"
+                        height="20rem"
+                        vertical="true"
+                        horizontal="false">
+                        <MessageStrip
+                            text="Choose a travel to see its details."
+                            type="Information"
+                            class="sapUiSmallMarginTop"
+                            visible="{view>/showHint}" />
 
-                <Panel
-                    id="detailPanel"
-                    headerText="Selected travel"
-                    class="sapUiSmallMarginTop"
-                    visible="{view>/hasSelection}">
-                    <content>
-                        <f:SimpleForm id="travelForm" editable="false" layout="ResponsiveGridLayout" class="sapUiSmallMargin">
-                            <ObjectIdentifier
-                                title="{draft>/travelNumber}"
-                                text="{}" />
-                            
-                                <Label id="destinationLabel" labelFor="destinationInput" text="Destination:" />
-                                <Input id="destinationInput" editable="false" value="{draft>/destination}" />
-                            
-                            
-                                <Label id="descriptionLabel" labelFor="descriptionInput" text="Description:" />
-                                <Input id="descriptionInput" editable="false" value="{draft>/description}" />
-                           
-                            
-                                <Label id="startDateLabel" labelFor="startDatePicker" text="Start date:" />
-                                <DatePicker id="startDatePicker" editable="false" value="{draft>/startDate}" />
-                            
-                                <Label id="endDateLabel" labelFor="endDatePicker" text="End date:" />
-                                <DatePicker id="endDatePicker" editable="false" value="{draft>/endDate}" />
-                            
-                            
-                                <Label id="statusLabel" labelFor="statusInput" text="Travel status:" />
-                                <Select id="statusInput" selectedKey="{draft>/status}" editable="false">
-                                    <core:Item key="Open" text="Open" />
-                                    <core:Item key="Cancelled" text="Cancelled" />
-                                    <core:Item key="Confirmed" text="Confirmed" />
-                                </Select>
+                        <Panel
+                            id="detailPanel"
+                            headerText="Selected travel"
+                            class="sapUiSmallMarginTop"
+                            visible="{view>/hasSelection}">
+                            <content>
+                                <f:SimpleForm id="travelForm" editable="false" layout="ResponsiveGridLayout" class="sapUiSmallMargin">
+                                    <ObjectIdentifier
+                                        title="{draft>/travelNumber}"
+                                        text="{}" />
 
-                            
-                                <Label id="totalPriceLabel" labelFor="totalPriceInput" text="Total price:" />
-                                <NumericInput id="totalPriceInput" width="40%" editable="false" value="{draft>/totalPrice}" description="{draft>/currency}" />
-                            
-                                <Label id="customerNameLabel" labelFor="customerNameInput" text="Customer:" />
-                                <Input id="customerNameInput" editable="false" value="{draft>/customer}" />
-                                                    
-                        </f:SimpleForm>
-                    </content>
-                    <Button id="editButton" press=".onEdit" text="Edit"/>
-                    <Button id="deleteButton" press=".onDelete" text="Delete"/>
-                </Panel>
+                                    <Label id="destinationLabel" labelFor="destinationInput" text="Destination:" />
+                                    <Input id="destinationInput" editable="false" value="{draft>/destination}" />
+
+                                    <Label id="descriptionLabel" labelFor="descriptionInput" text="Description:" />
+                                    <Input id="descriptionInput" editable="false" value="{draft>/description}" />
+
+                                    <Label id="startDateLabel" labelFor="startDatePicker" text="Start date:" />
+                                    <DatePicker id="startDatePicker" editable="false" value="{draft>/startDate}" />
+
+                                    <Label id="endDateLabel" labelFor="endDatePicker" text="End date:" />
+                                    <DatePicker id="endDatePicker" editable="false" value="{draft>/endDate}" />
+
+                                    <Label id="statusLabel" labelFor="statusInput" text="Travel status:" />
+                                    <Select id="statusInput" selectedKey="{draft>/status}" editable="false">
+                                        <core:Item key="Open" text="Open" />
+                                        <core:Item key="Cancelled" text="Cancelled" />
+                                        <core:Item key="Confirmed" text="Confirmed" />
+                                    </Select>
+
+                                    <Label id="totalPriceLabel" labelFor="totalPriceInput" text="Total price:" />
+                                    <NumericInput id="totalPriceInput" width="40%" editable="false" value="{draft>/totalPrice}" description="{draft>/currency}" />
+
+                                    <Label id="customerNameLabel" labelFor="customerNameInput" text="Customer:" />
+                                    <Input id="customerNameInput" editable="false" value="{draft>/customer}" />
+                                </f:SimpleForm>
+                            </content>
+                            <Button id="editButton" press=".onEdit" text="Edit" />
+                            <Button id="deleteButton" press=".onDelete" text="Delete" />
+                        </Panel>
+                    </ScrollContainer>
+                </l:Grid>
             </VBox>
         </content>
     </Page>
