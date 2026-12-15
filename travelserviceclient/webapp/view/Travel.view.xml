@@ -1,6 +1,7 @@
 <mvc:View controllerName="training.travelserviceclient.controller.Travel"
     xmlns:mvc="sap.ui.core.mvc"
     xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
     xmlns="sap.m">
     <Page id="pageTravel" title="Travel Management">
         <content>
@@ -44,13 +45,14 @@
                         path: '/Travels', 
                         parameters: {
                             $orderby: 'travelNumber asc',
-                            $expand: 'customer'
+                            $expand: 'customer',
+                            $select: 'ID,travelNumber,description,destination,startDate,endDate,totalPrice,currency,status'
                         }
                         }">
 
                     <StandardListItem
-                        title="{travelNumber} - {description}"
-                        description="{destination}, {startDate}-{endDate}. {totalPrice} {currency}"
+                        title="{travelNumber}"
+                        description="{destination}, {startDate}"
                         info="{status}"
                         type="Active"
                         press=".onTravelPress" />
@@ -68,41 +70,44 @@
                     class="sapUiSmallMarginTop"
                     visible="{view>/hasSelection}">
                     <content>
-                        <VBox class="sapUiSmallMargin">
+                        <f:SimpleForm id="travelForm" editable="false" layout="ResponsiveGridLayout" class="sapUiSmallMargin">
                             <ObjectIdentifier
-                                title="{travelNumber}"
+                                title="{draft>/travelNumber}"
                                 text="{}" />
-                            <HBox >
-                                <Label class="sapUiSmallMargin" text="Destination:" />
-                                <Text class="sapUiSmallMargin" text="{destination}" />
-                            </HBox>
-                            <HBox >
-                                <Label class="sapUiSmallMargin" text="Description:" />
-                                <Text class="sapUiSmallMargin" text="{description}" />
-                            </HBox>
-                            <HBox >
-                                <Label class="sapUiSmallMargin" text="Start date:" />
-                                <Text class="sapUiSmallMargin" text="{startDate}" />
-                            </HBox>
-                            <HBox >
-                                <Label class="sapUiSmallMargin" text="End date:" />
-                                <Text class="sapUiSmallMargin" text="{endDate}" />
-                            </HBox>
-                            <HBox >
-                                <Label class="sapUiSmallMargin" text="Travel status:  " />
-                                <Text class="sapUiSmallMargin" text="{status}" />
-                            </HBox>
-                            <HBox >
-                                <Label class="sapUiSmallMargin" text="Total price:  " />
-                                <ObjectNumber class="sapUiSmallMargin" number="{totalPrice}" unit="{currency}" />
-                            </HBox>
-                            <HBox >
-                                <Label class="sapUiSmallMargin" text="Customer:  " />
-                                <Text class="sapUiSmallMargin" text="{customer/name}" />
-                            </HBox>
+                            
+                                <Label id="destinationLabel" labelFor="destinationInput" text="Destination:" />
+                                <Input id="destinationInput" editable="false" value="{draft>/destination}" />
+                            
+                            
+                                <Label id="descriptionLabel" labelFor="descriptionInput" text="Description:" />
+                                <Input id="descriptionInput" editable="false" value="{draft>/description}" />
+                           
+                            
+                                <Label id="startDateLabel" labelFor="startDatePicker" text="Start date:" />
+                                <DatePicker id="startDatePicker" editable="false" value="{draft>/startDate}" />
+                            
+                                <Label id="endDateLabel" labelFor="endDatePicker" text="End date:" />
+                                <DatePicker id="endDatePicker" editable="false" value="{draft>/endDate}" />
+                            
+                            
+                                <Label id="statusLabel" labelFor="statusInput" text="Travel status:" />
+                                <Select id="statusInput" selectedKey="{draft>/status}" editable="false">
+                                    <core:Item key="Open" text="Open" />
+                                    <core:Item key="Cancelled" text="Cancelled" />
+                                    <core:Item key="Confirmed" text="Confirmed" />
+                                </Select>
+
+                            
+                                <Label id="totalPriceLabel" labelFor="totalPriceInput" text="Total price:" />
+                                <NumericInput id="totalPriceInput" width="40%" editable="false" value="{draft>/totalPrice}" description="{draft>/currency}" />
+                            
+                                <Label id="customerNameLabel" labelFor="customerNameInput" text="Customer:" />
+                                <Input id="customerNameInput" editable="false" value="{draft>/customer}" />
                                                     
-                        </VBox>
+                        </f:SimpleForm>
                     </content>
+                    <Button id="editButton" press=".onEdit" text="Edit"/>
+                    <Button id="deleteButton" press=".onDelete" text="Delete"/>
                 </Panel>
             </VBox>
         </content>

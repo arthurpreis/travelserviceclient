@@ -14,6 +14,19 @@ sap.ui.define([
                 loadedText: "Loading travels..."
             });
 
+            const oDraftModel = new JSONModel({
+                travelNumber: "Waaaaat",
+                destination: "aaav",
+                description: "",
+                startDate: "",
+                endDate: "",
+                status: "",
+                totalPrice: "",
+                currency: "",
+                customer: ""
+            })
+
+            this.getView().setModel(oDraftModel, "draft")
             this.getView().setModel(oViewModel, "view");
         },
 
@@ -71,11 +84,40 @@ sap.ui.define([
 
             // Give the detail Panel the SAME entity context as the row.
             // Its relative bindings now resolve to this Booking.
-            this.byId("detailPanel").setBindingContext(oTravelContext);
+            const aaa = this.byId("detailPanel").setBindingContext(oTravelContext);
 
             const oViewModel = this.getView().getModel("view");
+            const oDraftModel = this.getView().getModel("draft");
+
+
             oViewModel.setProperty("/hasSelection", true);
             oViewModel.setProperty("/showHint", false);
+
+            const oTravel =  oEvent.getSource().getBindingContext().getObject();
+
+            oDraftModel.setData({
+                travelNumber: oTravel.travelNumber,
+                destination: oTravel.destination,
+                description: oTravel.description,
+                startDate: oTravel.startDate,
+                endDate: oTravel.endDate,
+                status: oTravel.status,
+                totalPrice: oTravel.totalPrice,
+                currency: oTravel.currency,
+                customer: oTravel.customer.name
+            }),
+            console.log(oDraftModel)
+
         },
+
+        onEdit: function(oEvent){
+            this.byId("destinationInput").setProperty("editable", true)    
+            this.byId("descriptionInput").setProperty("editable", true)    
+            this.byId("startDatePicker").setProperty("editable", true)    
+            this.byId("endDatePicker").setProperty("editable", true)    
+            this.byId("statusInput").setProperty("editable", true)    
+            this.byId("totalPriceInput").setProperty("editable", true)    
+            this.byId("customerNameInput").setProperty("editable", true)    
+        }
     });
 });
