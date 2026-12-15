@@ -62,7 +62,7 @@
                     class="sapUiSmallMarginTop"
                     visible="{view>/showHint}" />
 
-                <Panel
+                <!-- <Panel
                     id="detailPanel"
                     headerText="Selected booking"
                     class="sapUiSmallMarginTop"
@@ -99,7 +99,7 @@
                             
                         </VBox>
                     </content>
-                </Panel>
+                </Panel> -->
             </VBox>
         </content>
     </Page>
