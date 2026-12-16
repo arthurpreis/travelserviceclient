@@ -1,7 +1,9 @@
 sap.ui.define([
     "sap/ui/core/mvc/Controller",
-    "sap/ui/model/json/JSONModel"
-], (Controller, JSONModel) => {
+    "sap/ui/model/json/JSONModel",
+    "sap/ui/model/Filter",
+    "sap/ui/model/FilterOperator"
+], (Controller, JSONModel, Filter, FilterOperator) => {
     "use strict";
 
     return Controller.extend("training.travelserviceclient.controller.Travel", {
@@ -45,31 +47,34 @@ sap.ui.define([
             if (sStatus !== "All") {
                 aFilters.push("status eq '" + sStatus + "'");
             }
-
+            
             if (sDestination) {
                 // OData string literals escape an apostrophe by doubling it.
                 const sSafeDestination = sDestination.replaceAll("'", "''");
+                function capitalizeFirstLetter(s){
+                    return String(s[0]).toUpperCase() + String(s).slice(1).toLowerCase();}
                 aFilters.push(
-                    "contains(destination,'" + sSafeDestination + "')"
+                    "contains(destination,'" + 
+                    capitalizeFirstLetter(sSafeDestination) + "')"
                 );
             }
 
             // The previously selected row may disappear after filtering.
-            // this.byId("detailPanel").setBindingContext(null);
-            // const oViewModel = this.getView().getModel("view");
-            // oViewModel.setProperty("/hasSelection", false);
-            // oViewModel.setProperty("/showHint", true);
+            this.byId("detailPanel").setBindingContext(null);
+            const oViewModel = this.getView().getModel("view");
+            oViewModel.setProperty("/hasSelection", false);
+            oViewModel.setProperty("/showHint", true);
 
             const oListBinding = this.byId("travelList")
                 .getBinding("items");
-            console.log(oListBinding)
-            console.log(aFilters)
+
             // Changing OData V4 binding parameters triggers a fresh read.
             // undefined REMOVES the $filter when all filters are cleared.
             oListBinding.changeParameters({
                 "$filter": aFilters.length ? aFilters.join(" and ") : undefined,
                 "$orderby": sOrderBy
             });
+            
         },
 
         onReset: function () {
@@ -84,8 +89,7 @@ sap.ui.define([
 
             // Give the detail Panel the SAME entity context as the row.
             // Its relative bindings now resolve to this Booking.
-            const aaa = this.byId("detailPanel").setBindingContext(oTravelContext);
-
+            
             const oViewModel = this.getView().getModel("view");
             const oDraftModel = this.getView().getModel("draft");
 
