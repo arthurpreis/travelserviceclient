@@ -13,7 +13,8 @@ sap.ui.define([
             const oViewModel = new JSONModel({
                 hasSelection: false,
                 showHint: true,
-                loadedText: "Loading travels..."
+                loadedText: "Loading travels...",
+                editMode: false
             });
 
             const oDraftModel = new JSONModel({
@@ -110,18 +111,48 @@ sap.ui.define([
                 currency: oTravel.currency,
                 customer: oTravel.customer.name
             }),
-            console.log(oDraftModel)
+            // console.log(oDraftModel)
+            oViewModel.editMode = false;
+            this._changeFormMode(this, oViewModel.editMode)
 
         },
 
+        _changeFormMode(controller, bMode){
+            controller.byId("destinationInput").setProperty("editable", bMode)    
+            controller.byId("descriptionInput").setProperty("editable", bMode)    
+            controller.byId("startDatePicker").setProperty("editable", bMode)    
+            controller.byId("endDatePicker").setProperty("editable", bMode)    
+            controller.byId("statusInput").setProperty("editable", bMode)    
+            controller.byId("totalPriceInput").setProperty("editable", bMode)    
+            controller.byId("customerNameInput").setProperty("editable", bMode) 
+            
+            controller.byId("saveButton").setProperty("visible", bMode) 
+        },
+
         onEdit: function(oEvent){
-            this.byId("destinationInput").setProperty("editable", true)    
-            this.byId("descriptionInput").setProperty("editable", true)    
-            this.byId("startDatePicker").setProperty("editable", true)    
-            this.byId("endDatePicker").setProperty("editable", true)    
-            this.byId("statusInput").setProperty("editable", true)    
-            this.byId("totalPriceInput").setProperty("editable", true)    
-            this.byId("customerNameInput").setProperty("editable", true)    
+            const oViewModel = this.getView().getModel("view")
+            oViewModel.editMode = true;
+            this._changeFormMode(this, oViewModel.editMode)
+            // console.log(this.byId('travelForm').findElements(true))
+            // const aElements = this.byId('travelForm').findElements(false)
+            // aElements.forEach(element => {
+            //     console.log(Object.hasOwn(element,"mProperties"))
+            //     if (Object.hasOwn(element,"mProperties")){
+            //         if (Object.hasOwn(element.mProperties,"editable")){
+            //             console.log("wow")
+            //     }
+            // }})
+                
+            
+            // this.byId("destinationInput").setProperty("editable", true)    
+            // this.byId("descriptionInput").setProperty("editable", true)    
+            // this.byId("startDatePicker").setProperty("editable", true)    
+            // this.byId("endDatePicker").setProperty("editable", true)    
+            // this.byId("statusInput").setProperty("editable", true)    
+            // this.byId("totalPriceInput").setProperty("editable", true)    
+            // this.byId("customerNameInput").setProperty("editable", true) 
+            
+            // this.byId("saveButton").setProperty("visible", true) 
         }
     });
 });

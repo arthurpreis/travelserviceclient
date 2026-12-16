@@ -120,6 +120,7 @@
                             </content>
                             <Button id="editButton" press=".onEdit" text="Edit" />
                             <Button id="deleteButton" press=".onDelete" text="Delete" />
+                            <Button id="saveButton" press=".onSave" text="Save" visible="false"/>
                         </Panel>
                     </ScrollContainer>
                 </l:Grid>
