@@ -31,6 +31,7 @@
                     </Select>
 
                     <Button text="Reset" press=".onReset" />
+                    <Button text="Add travel" press=".onAddTravel" type="Emphasized"/>
                 </Toolbar>
 
                 <Text text="{view>/loadedText}" class="sapUiTinyMarginTopBottom" />
