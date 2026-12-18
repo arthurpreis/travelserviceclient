@@ -18,7 +18,7 @@
                         search=".onQueryChange" />
 
                     <Select id="serviceTypeSelect" change=".onQueryChange">
-                        <core:Item key="All" text="All statuses" />
+                        <core:Item key="All" text="All services" />
                         <core:Item key="Flight" text="Flight" />
                         <core:Item key="Hotel" text="Hotel" />
                         <core:Item key="Rail" text="Rail" />
@@ -31,6 +31,7 @@
                     </Select>
 
                     <Button text="Reset" press=".onReset" />
+                    <Button text="Add booking" press=".onAddBooking" type="Emphasized" />
                 </Toolbar>
 
                 <Text text="{view>/loadedText}" class="sapUiTinyMarginTopBottom" />
@@ -86,35 +87,54 @@
                             class="sapUiSmallMarginTop"
                             visible="{view>/hasSelection}">
                             <content>
+                                <MessageStrip
+                                    id="bookingValidationMessage"
+                                    type="Error"
+                                    showIcon="true"
+                                    visible="{view>/showValidation}"
+                                    text="{view>/validationMessage}"
+                                    class="sapUiSmallMarginBottom" />
+
                                 <f:SimpleForm id="bookingForm" editable="false" layout="ResponsiveGridLayout" class="sapUiSmallMargin">
                                     <ObjectIdentifier
-                                        title="{bookingNo}"
+                                        title="{draft>/bookingNo}"
                                         text="{}" />
 
-                                    <Label id="passengerLabel" labelFor="passengerInput" text="Passenger:" />
-                                    <Input id="passengerInput" editable="false" value="{passenger}" />
+                                    <Label id="passengerLabel" labelFor="passengerInput" text="Passenger:" required="true" />
+                                    <Input id="passengerInput" editable="false" value="{draft>/passenger}" valueStateText="Passenger is required." />
 
-                                    <Label id="serviceTypeLabel" labelFor="serviceTypeInput" text="Service type:" />
-                                    <Input id="serviceTypeInput" editable="false" value="{serviceType}" />
+                                    <Label id="providerLabel" labelFor="providerInput" text="Provider:" />
+                                    <Input id="providerInput" editable="false" value="{draft>/provider}" />
 
-                                    <Label id="statusLabel" labelFor="statusInput" text="Booking status:" />
-                                    <Input id="statusInput" editable="false" value="{status}" />
+                                    <Label id="serviceTypeLabel" labelFor="serviceTypeInput" text="Service type:" required="true" />
+                                    <Select id="serviceTypeInput" editable="false" selectedKey="{draft>/serviceType}" valueStateText="Service type is required.">
+                                        <core:Item key="Flight" text="Flight" />
+                                        <core:Item key="Hotel" text="Hotel" />
+                                        <core:Item key="Rail" text="Rail" />
+                                    </Select>
+
+                                    <Label id="statusLabel" labelFor="statusInput" text="Booking status:" required="true" />
+                                    <Select id="statusInput" editable="false" selectedKey="{draft>/status}" valueStateText="Booking status is required.">
+                                        <core:Item key="Reserved" text="Reserved" />
+                                        <core:Item key="Confirmed" text="Confirmed" />
+                                        <core:Item key="Cancelled" text="Cancelled" />
+                                    </Select>
 
                                     <Label id="amountLabel" labelFor="amountInput" text="Total price:" />
-                                    <NumericInput id="amountInput" width="40%" editable="false" value="{amount}" description="{currency}" />
+                                    <NumericInput id="amountInput" width="40%" editable="false" value="{draft>/amount}" description="{draft>/currency}" valueStateText="Amount must be zero or a positive number." />
 
                                     <Label id="travelNumberLabel" labelFor="travelNumberInput" text="Travel number:" />
-                                    <Input id="travelNumberInput" editable="false" value="{travel/travelNumber}" />
+                                    <Input id="travelNumberInput" editable="false" value="{draft>/travelNumber}" />
 
                                     <Label id="travelDestinationLabel" labelFor="travelDestinationInput" text="Travel destination:" />
-                                    <Input id="travelDestinationInput" editable="false" value="{travel/destination}" />
+                                    <Input id="travelDestinationInput" editable="false" value="{draft>/travelDestination}" />
 
                                     <Label id="travelStatusLabel" labelFor="travelStatusInput" text="Travel status:" />
-                                    <Input id="travelStatusInput" editable="false" value="{travel/status}" />
+                                    <Input id="travelStatusInput" editable="false" value="{draft>/travelStatus}" />
                                 </f:SimpleForm>
                             </content>
                             <Button id="editButton" press=".onEdit" text="Edit" />
-                            <Button id="deleteButton" press=".onDelete" text="Delete" />
+                            <Button id="deleteButton" press=".onDeleteBooking" text="Delete" />
                             <Button id="saveButton" press=".onSave" text="Save" visible="false"/>
                         </Panel>
                     </ScrollContainer>
