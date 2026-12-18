@@ -88,39 +88,47 @@
                             class="sapUiSmallMarginTop"
                             visible="{view>/hasSelection}">
                             <content>
+                                <MessageStrip
+                                    id="formValidationMessage"
+                                    type="Error"
+                                    showIcon="true"
+                                    visible="{view>/showValidation}"
+                                    text="{view>/validationMessage}"
+                                    class="sapUiSmallMarginBottom" />
+
                                 <f:SimpleForm id="travelForm" editable="false" layout="ResponsiveGridLayout" class="sapUiSmallMargin">
                                     <ObjectIdentifier
                                         title="{draft>/travelNumber}"
                                         text="{}" />
 
-                                    <Label id="destinationLabel" labelFor="destinationInput" text="Destination:" />
-                                    <Input id="destinationInput" editable="false" value="{draft>/destination}" />
+                                    <Label id="destinationLabel" labelFor="destinationInput" text="Destination:" required="true" />
+                                    <Input id="destinationInput" editable="false" value="{draft>/destination}" valueStateText="Destination is required." />
 
-                                    <Label id="descriptionLabel" labelFor="descriptionInput" text="Description:" />
-                                    <Input id="descriptionInput" editable="false" value="{draft>/description}" />
+                                    <Label id="descriptionLabel" labelFor="descriptionInput" text="Description:" required="true" />
+                                    <Input id="descriptionInput" editable="false" value="{draft>/description}" valueStateText="Description is required." />
 
-                                    <Label id="startDateLabel" labelFor="startDatePicker" text="Start date:" />
-                                    <DatePicker id="startDatePicker" editable="false" value="{draft>/startDate}" valueFormat="yyyy-MM-dd" />
+                                    <Label id="startDateLabel" labelFor="startDatePicker" text="Start date:" required="true" />
+                                    <DatePicker id="startDatePicker" editable="false" value="{draft>/startDate}" valueFormat="yyyy-MM-dd" valueStateText="Start date must be today or later." />
 
-                                    <Label id="endDateLabel" labelFor="endDatePicker" text="End date:" />
-                                    <DatePicker id="endDatePicker" editable="false" value="{draft>/endDate}" valueFormat="yyyy-MM-dd" />
+                                    <Label id="endDateLabel" labelFor="endDatePicker" text="End date:" required="true" />
+                                    <DatePicker id="endDatePicker" editable="false" value="{draft>/endDate}" valueFormat="yyyy-MM-dd" valueStateText="End date must be valid and not earlier than the start date." />
 
-                                    <Label id="statusLabel" labelFor="statusInput" text="Travel status:" />
-                                    <Select id="statusInput" selectedKey="{draft>/status}" editable="false">
+                                    <Label id="statusLabel" labelFor="statusInput" text="Travel status:" required="true" />
+                                    <Select id="statusInput" selectedKey="{draft>/status}" editable="false" valueStateText="Travel status is required.">
                                         <core:Item key="Open" text="Open" />
                                         <core:Item key="Cancelled" text="Cancelled" />
                                         <core:Item key="Confirmed" text="Confirmed" />
                                     </Select>
 
-                                    <Label id="totalPriceLabel" labelFor="totalPriceInput" text="Total price:" />
-                                    <NumericInput id="totalPriceInput" width="40%" editable="false" value="{draft>/totalPrice}" description="{draft>/currency}" />
+                                    <Label id="totalPriceLabel" labelFor="totalPriceInput" text="Total price:" required="true" />
+                                    <NumericInput id="totalPriceInput" width="40%" editable="false" value="{draft>/totalPrice}" description="{draft>/currency}" valueStateText="Total price must be zero or a positive number." />
 
-                                    <Label id="customerNameLabel" labelFor="customerNameInput" text="Customer:" />
-                                    <Input id="customerNameInput" editable="false" value="{draft>/customer}" />
+                                    <Label id="customerNameLabel" labelFor="customerNameInput" text="Customer:" required="true" />
+                                    <Input id="customerNameInput" editable="false" value="{draft>/customer}" valueStateText="Customer is required." />
                                 </f:SimpleForm>
                             </content>
                             <Button id="editButton" press=".onEdit" text="Edit" />
-                            <Button id="deleteButton" press=".onDelete" text="Delete" />
+                            <Button id="deleteButton" press=".onDeleteTravel" text="Delete" />
                             <Button id="saveButton" press=".onSave" text="Save" visible="false"/>
                         </Panel>
                     </ScrollContainer>
