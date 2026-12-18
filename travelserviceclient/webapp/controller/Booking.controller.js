@@ -9,9 +9,21 @@ sap.ui.define([
             const oViewModel = new JSONModel({
                 hasSelection: false,
                 showHint: true,
-                loadedText: "Loading bookings..."
+                loadedText: "Loading bookings...",
+                editMode: false
             });
 
+            const oDraftModel = new JSONModel({
+                bookingNo: "",
+                passenger: "",
+                serviceType: "",
+                provider: "",
+                status: "",
+                amount: "",
+                currency: ""
+            })
+
+            this.getView().setModel(oDraftModel, "draft")
             this.getView().setModel(oViewModel, "view");
         },
 
@@ -41,10 +53,10 @@ sap.ui.define([
             }
 
             // The previously selected row may disappear after filtering.
-            // this.byId("detailPanel").setBindingContext(null);
-            // const oViewModel = this.getView().getModel("view");
-            // oViewModel.setProperty("/hasSelection", false);
-            // oViewModel.setProperty("/showHint", true);
+            this.byId("detailPanel").setBindingContext(null);
+            const oViewModel = this.getView().getModel("view");
+            oViewModel.setProperty("/hasSelection", false);
+            oViewModel.setProperty("/showHint", true);
 
             const oListBinding = this.byId("bookingList")
                 .getBinding("items");
@@ -82,18 +94,43 @@ sap.ui.define([
             this.byId("detailPanel").setBindingContext(oBookingContext);
 
             const oViewModel = this.getView().getModel("view");
+            const oDraftModel = this.getView().getModel("draft");
+            
             oViewModel.setProperty("/hasSelection", true);
             oViewModel.setProperty("/showHint", false);
+
+            const oBooking =  oEvent.getSource().getBindingContext().getObject();
+
+            oDraftModel.setData({
+                bookingNo: oBooking.bookingNo,
+                passenger: oBooking.passenger,
+                serviceType: oBooking.serviceType,
+                provider: oBooking.provider,
+                status: oBooking.status,
+                amount: oBooking.amount,
+                currency: oBooking.currency,
+            }),
+            // console.log(oDraftModel)
+            oViewModel.editMode = false;
+            this._changeFormMode(this, oViewModel.editMode)
+        },
+
+        _changeFormMode(controller, bMode){
+            controller.byId("passengerInput").setProperty("editable", bMode)    
+            controller.byId("serviceTypeInput").setProperty("editable", bMode)    
+            controller.byId("statusInput").setProperty("editable", bMode)    
+            controller.byId("amountInput").setProperty("editable", bMode)    
+            controller.byId("travelNumberInput").setProperty("editable", bMode)    
+            controller.byId("travelDestinationInput").setProperty("editable", bMode)    
+            controller.byId("travelStatusInput").setProperty("editable", bMode) 
+            
+            controller.byId("saveButton").setProperty("visible", bMode) 
         },
 
         onEdit: function () {
-            this.byId("passengerInput").setProperty("editable", true);
-            this.byId("serviceTypeInput").setProperty("editable", true);
-            this.byId("statusInput").setProperty("editable", true);
-            this.byId("amountInput").setProperty("editable", true);
-            this.byId("travelNumberInput").setProperty("editable", true);
-            this.byId("travelDestinationInput").setProperty("editable", true);
-            this.byId("travelStatusInput").setProperty("editable", true);
+            const oViewModel = this.getView().getModel("view")
+            oViewModel.editMode = true;
+            this._changeFormMode(this, oViewModel.editMode)
         },
 
         onDelete: function () {

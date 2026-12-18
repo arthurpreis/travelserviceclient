@@ -7,6 +7,8 @@ sap.ui.define([
     "use strict";
 
     return Controller.extend("training.travelserviceclient.controller.Travel", {
+        _oSelectedTravelContext: undefined,
+
         onInit() {
             // const router = this.getOwnerComponent().getRouter();
             // router.getRoute("RouteTravel").attachPatternMatched(this.onPatternMatched, this);
@@ -18,8 +20,8 @@ sap.ui.define([
             });
 
             const oDraftModel = new JSONModel({
-                travelNumber: "Waaaaat",
-                destination: "aaav",
+                travelNumber: "",
+                destination: "",
                 description: "",
                 startDate: "",
                 endDate: "",
@@ -48,14 +50,15 @@ sap.ui.define([
             if (sStatus !== "All") {
                 aFilters.push("status eq '" + sStatus + "'");
             }
-            
+
             if (sDestination) {
                 // OData string literals escape an apostrophe by doubling it.
                 const sSafeDestination = sDestination.replaceAll("'", "''");
-                function capitalizeFirstLetter(s){
-                    return String(s[0]).toUpperCase() + String(s).slice(1).toLowerCase();}
+                function capitalizeFirstLetter(s) {
+                    return String(s[0]).toUpperCase() + String(s).slice(1).toLowerCase();
+                }
                 aFilters.push(
-                    "contains(destination,'" + 
+                    "contains(destination,'" +
                     capitalizeFirstLetter(sSafeDestination) + "')"
                 );
             }
@@ -75,7 +78,7 @@ sap.ui.define([
                 "$filter": aFilters.length ? aFilters.join(" and ") : undefined,
                 "$orderby": sOrderBy
             });
-            
+
         },
 
         onReset: function () {
@@ -86,11 +89,11 @@ sap.ui.define([
         },
 
         onTravelPress: function (oEvent) {
-            const oTravelContext = oEvent.getSource().getBindingContext();
+            this._oSelectedTravelContext = oEvent.getSource().getBindingContext();
 
             // Give the detail Panel the SAME entity context as the row.
             // Its relative bindings now resolve to this Booking.
-            
+
             const oViewModel = this.getView().getModel("view");
             const oDraftModel = this.getView().getModel("draft");
 
@@ -98,7 +101,7 @@ sap.ui.define([
             oViewModel.setProperty("/hasSelection", true);
             oViewModel.setProperty("/showHint", false);
 
-            const oTravel =  oEvent.getSource().getBindingContext().getObject();
+            const oTravel = oEvent.getSource().getBindingContext().getObject();
 
             oDraftModel.setData({
                 travelNumber: oTravel.travelNumber,
@@ -111,48 +114,53 @@ sap.ui.define([
                 currency: oTravel.currency,
                 customer: oTravel.customer.name
             }),
-            // console.log(oDraftModel)
-            oViewModel.editMode = false;
+                // console.log(oDraftModel)
+                oViewModel.editMode = false;
             this._changeFormMode(this, oViewModel.editMode)
 
         },
 
-        _changeFormMode(controller, bMode){
-            controller.byId("destinationInput").setProperty("editable", bMode)    
-            controller.byId("descriptionInput").setProperty("editable", bMode)    
-            controller.byId("startDatePicker").setProperty("editable", bMode)    
-            controller.byId("endDatePicker").setProperty("editable", bMode)    
-            controller.byId("statusInput").setProperty("editable", bMode)    
-            controller.byId("totalPriceInput").setProperty("editable", bMode)    
-            controller.byId("customerNameInput").setProperty("editable", bMode) 
-            
-            controller.byId("saveButton").setProperty("visible", bMode) 
+        _changeFormMode(controller, bMode) {
+            controller.byId("destinationInput").setProperty("editable", bMode)
+            controller.byId("descriptionInput").setProperty("editable", bMode)
+            controller.byId("startDatePicker").setProperty("editable", bMode)
+            controller.byId("endDatePicker").setProperty("editable", bMode)
+            controller.byId("statusInput").setProperty("editable", bMode)
+            controller.byId("totalPriceInput").setProperty("editable", bMode)
+            controller.byId("customerNameInput").setProperty("editable", bMode)
+
+            controller.byId("saveButton").setProperty("visible", bMode)
         },
 
-        onEdit: function(oEvent){
+        onEdit: function (oEvent) {
             const oViewModel = this.getView().getModel("view")
             oViewModel.editMode = true;
             this._changeFormMode(this, oViewModel.editMode)
-            // console.log(this.byId('travelForm').findElements(true))
-            // const aElements = this.byId('travelForm').findElements(false)
-            // aElements.forEach(element => {
-            //     console.log(Object.hasOwn(element,"mProperties"))
-            //     if (Object.hasOwn(element,"mProperties")){
-            //         if (Object.hasOwn(element.mProperties,"editable")){
-            //             console.log("wow")
-            //     }
-            // }})
-                
-            
-            // this.byId("destinationInput").setProperty("editable", true)    
-            // this.byId("descriptionInput").setProperty("editable", true)    
-            // this.byId("startDatePicker").setProperty("editable", true)    
-            // this.byId("endDatePicker").setProperty("editable", true)    
-            // this.byId("statusInput").setProperty("editable", true)    
-            // this.byId("totalPriceInput").setProperty("editable", true)    
-            // this.byId("customerNameInput").setProperty("editable", true) 
-            
-            // this.byId("saveButton").setProperty("visible", true) 
+        },
+
+        onSave: function () {
+            const oDraftModel = this.getView().getModel("draft")
+            const oViewModel = this.getView().getModel("view");
+            const oContext = this._oSelectedTravelContext;
+
+            [
+                "destination",
+                "description",
+                "startDate",
+                "endDate",
+                "status",
+                "totalPrice",
+                "currency"
+            ].forEach((sProperty) => {
+                oContext.setProperty(
+                    sProperty,
+                    oDraftModel.getProperty("/" + sProperty)
+                );
+            });
+
+            oViewModel.editMode = false;
+            this._changeFormMode(this, oViewModel.editMode)
+            this._applyServerQuery()
         }
     });
 });

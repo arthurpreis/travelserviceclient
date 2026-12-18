@@ -99,10 +99,10 @@
                                     <Input id="descriptionInput" editable="false" value="{draft>/description}" />
 
                                     <Label id="startDateLabel" labelFor="startDatePicker" text="Start date:" />
-                                    <DatePicker id="startDatePicker" editable="false" value="{draft>/startDate}" />
+                                    <DatePicker id="startDatePicker" editable="false" value="{draft>/startDate}" valueFormat="yyyy-MM-dd" />
 
                                     <Label id="endDateLabel" labelFor="endDatePicker" text="End date:" />
-                                    <DatePicker id="endDatePicker" editable="false" value="{draft>/endDate}" />
+                                    <DatePicker id="endDatePicker" editable="false" value="{draft>/endDate}" valueFormat="yyyy-MM-dd" />
 
                                     <Label id="statusLabel" labelFor="statusInput" text="Travel status:" />
                                     <Select id="statusInput" selectedKey="{draft>/status}" editable="false">
